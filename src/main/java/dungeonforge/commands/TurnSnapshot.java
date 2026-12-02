@@ -59,13 +59,10 @@ public final class TurnSnapshot {
 
         this.monsters = new ArrayList<>(room.getMonsters());
         this.floorItems = new ArrayList<>(room.getFloorItems());
-
-        for(java.util.Iterator<Item> it = room.contents(); it.hasNext(); ){
+        for (java.util.Iterator<Item> it = room.contents(); it.hasNext(); ) {
             Item i = it.next();
-            if(i instanceof Chest c) chestContents.put(c, new ArrayList<>(c.getContents()));
-
+            if (i instanceof Chest c) chestContents.put(c, new ArrayList<>(c.getContents()));
         }
-
 
         for (Monster m : room.getMonsters()) {
             monsterHp.put(m, m.getHp());
@@ -90,14 +87,10 @@ public final class TurnSnapshot {
         room.getMonsters().addAll(monsters);          // brings back anything that fled
         room.getFloorItems().clear();
         room.getFloorItems().addAll(floorItems);
-
-        for(Map.Entry<Chest, List<Item>> e:chestContents.entrySet()){
+        for (Map.Entry<Chest, List<Item>> e : chestContents.entrySet()) {
             e.getKey().getContents().clear();
             e.getKey().getContents().addAll(e.getValue());
         }
-
-
-
         for (Map.Entry<Monster, Integer> e : monsterHp.entrySet()) {
             e.getKey().setHp(e.getValue());
         }

@@ -10,12 +10,13 @@ import java.util.List;
  * Note it is NOT an Item. In Week 13 it becomes part of a COMPOSITE and that changes, but
  * building for that now would be guessing at a design you have not been taught yet.
  */
-public class Chest implements Item{
+public class Chest implements Item {
+
+    private static final double TARE_WEIGHT = 5.0;
 
     private final String name;
     private final List<Item> contents = new ArrayList<>();
 
-    private static final double TARE_WEIGHT = 5.0;
     public Chest(String name) { this.name = name; }
 
     public String getName()        { return name; }
@@ -23,14 +24,14 @@ public class Chest implements Item{
     @Override
     public double getWeight() {
         double sum = TARE_WEIGHT;
-        for(Item i : contents) sum += i.getWeight();
+        for (Item i : contents) sum += i.getWeight();
         return sum;
     }
 
     @Override
     public int getValue() {
         int sum = 0;
-        for(Item i : contents) sum += i.getValue();
+        for (Item i : contents) sum += i.getValue();
         return sum;
     }
 
@@ -45,13 +46,13 @@ public class Chest implements Item{
     }
 
     public List<Item> getContents() { return contents; }
-    public void add(Item item)     {
-        if(item == this) throw new IllegalArgumentException("a chest can not contain itself");
-        contents.add(item);
 
+    public void add(Item item)     {
+        if (item == this) throw new IllegalArgumentException("a chest cannot contain itself.");
+        contents.add(item);
     }
 
-    public boolean remove(Item item){
+    public boolean remove(Item item) {
         return contents.remove(item);
     }
 
@@ -62,14 +63,11 @@ public class Chest implements Item{
         return this.getValue();
     }
 
-    public int directCount(){
-        return contents.size();
-    }
+    public int directCount() { return contents.size(); }
 
     @Override
     public String describe() {
-        return name + " ("+String.format("%.1f", getWeight())+"kg "+getValue()+"g "+
-                contents.size()+" item"+((contents.size() == 1)?"":"s")+")";
+        return name + " (" + String.format("%.1f", getWeight()) + "kg, " + getValue() + "g, "
+                + contents.size() + " item" + ((contents.size() == 1) ? "": "s") + ")";
     }
-
 }

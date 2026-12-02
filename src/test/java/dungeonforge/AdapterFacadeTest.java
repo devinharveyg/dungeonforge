@@ -12,7 +12,6 @@ import dungeonforge.events.GameEvent;
 import dungeonforge.factory.MonsterDef;
 import dungeonforge.factory.MonsterFactory;
 import dungeonforge.factory.MonsterSource;
-
 import dungeonforge.legacy.LegacyBestiary;
 import dungeonforge.legacy.LegacyBestiaryAdapter;
 import dungeonforge.session.GameSession;
@@ -296,8 +295,6 @@ class AdapterFacadeTest {
         assertEquals(reportMonsters, playMonsters,
                 "--report must describe the dungeon you actually play in");
     }
-
-
 
     // ===================== helpers =====================
 
