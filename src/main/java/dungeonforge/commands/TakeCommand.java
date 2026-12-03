@@ -10,34 +10,32 @@ public class TakeCommand extends AbstractCommand {
 
     @Override
     protected boolean doExecute() {
-
         Item found = null;
-        for (java.util.Iterator<Item> it = room().contents(); it.hasNext();) {
+
+        java.util.Iterator<Item> it  = room().contents();
+        while ( it.hasNext() ) {
             Item candidate = it.next();
             if (matches(candidate)) {
-                it.remove();
                 found = candidate;
                 break;
             }
         }
 
-
         if (found == null) {
             bus().message("There is nothing like that here.");
             return false;
         }
-        if(!player().canCarry(found)){
-            bus().message(String.format("The %s weighs %.1fkg and you are already carrying %.1f of %.1fkg",
+        if (!player().canCarry(found)) {
+            bus().message(String.format("The %s weighs %.1fkg and you are already carrying %.1f of %.1fkg.",
                     found.getName(), found.getWeight(),
                     player().carriedWeight(), player().carryCapacity()));
             return false;
         }
+        it.remove();
         player().addItem(found);
         bus().publish(GameEvent.message("You take " + found.getName() + "."));
         return true;
     }
-
-
 
     private boolean matches(Item i) {
         return args.isBlank() || i.getName().toLowerCase().contains(args.toLowerCase());

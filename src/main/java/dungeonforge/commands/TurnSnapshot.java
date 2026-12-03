@@ -4,9 +4,7 @@ import dungeonforge.behavior.CombatStrategy;
 import dungeonforge.core.Monster;
 import dungeonforge.core.Player;
 import dungeonforge.core.Room;
-import dungeonforge.items.Chest;
-import dungeonforge.items.Item;
-import dungeonforge.items.Weapon;
+import dungeonforge.items.*;
 import dungeonforge.states.MonsterState;
 
 import java.util.ArrayList;
@@ -41,6 +39,8 @@ public final class TurnSnapshot {
     private final List<Item> floorItems;
     private final Map<Chest, List<Item>> chestContents = new IdentityHashMap<>();
     private final Weapon equipped;
+    private final Armor worn;
+    private final List<Runnable> lockMementos = new ArrayList<>();
 
     private final Map<Monster, Integer> monsterHp = new IdentityHashMap<>();
     private final Map<Monster, CombatStrategy> monsterStrategies = new IdentityHashMap<>();
@@ -56,16 +56,15 @@ public final class TurnSnapshot {
         this.xp = player.getXp();
         this.inventory = new ArrayList<>(player.getInventory());
         this.equipped = player.getEquippedWeapon();
+        this.worn = player.getWornArmor();
 
         this.monsters = new ArrayList<>(room.getMonsters());
         this.floorItems = new ArrayList<>(room.getFloorItems());
-
-        for(java.util.Iterator<Item> it = room.contents(); it.hasNext(); ){
+        for (java.util.Iterator<Item> it = room.contents(); it.hasNext(); ) {
             Item i = it.next();
-            if(i instanceof Chest c) chestContents.put(c, new ArrayList<>(c.getContents()));
-
+            if (i instanceof Chest c) chestContents.put(c, new ArrayList<>(c.getContents()));
+            if(i instanceof LockedChest lc) lockMementos.add(lc.memento());
         }
-
 
         for (Monster m : room.getMonsters()) {
             monsterHp.put(m, m.getHp());
@@ -85,19 +84,17 @@ public final class TurnSnapshot {
         player.getInventory().clear();
         player.getInventory().addAll(inventory);
         player.equip(equipped);
+        player.wear(worn);
 
         room.getMonsters().clear();
         room.getMonsters().addAll(monsters);          // brings back anything that fled
         room.getFloorItems().clear();
         room.getFloorItems().addAll(floorItems);
-
-        for(Map.Entry<Chest, List<Item>> e:chestContents.entrySet()){
+        for (Map.Entry<Chest, List<Item>> e : chestContents.entrySet()) {
             e.getKey().getContents().clear();
             e.getKey().getContents().addAll(e.getValue());
         }
-
-
-
+        for (Runnable putBack : lockMementos) {putBack.run();}
         for (Map.Entry<Monster, Integer> e : monsterHp.entrySet()) {
             e.getKey().setHp(e.getValue());
         }
