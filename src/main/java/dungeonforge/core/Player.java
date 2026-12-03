@@ -1,6 +1,7 @@
 package dungeonforge.core;
 
 import dungeonforge.config.GameConfig;
+import dungeonforge.items.Armor;
 import dungeonforge.items.Item;
 import dungeonforge.items.Weapon;
 
@@ -71,6 +72,19 @@ public class Player extends Entity {
         return attackPower + (equippedWeapon == null ? 0 : equippedWeapon.getDamage());
     }
 
+    private Armor wornArmor;
+    public Armor getWornArmor(){return wornArmor;}
+    public Armor wear(Armor armor){
+        Armor previous = this.wornArmor;
+        this.wornArmor = armor;
+        return previous;
+    }
+
+    @Override
+    public int getDefense(){
+        return defense + (this.wornArmor == null ? 0 : wornArmor.getDefense());
+    }
+
     /** Hit points the equipped weapon gives back on a landed blow. Zero for bare hands. */
     public int lifesteal() {
         return equippedWeapon == null ? 0 : equippedWeapon.lifesteal();
@@ -123,6 +137,7 @@ public class Player extends Entity {
                 + "  ATK " + getAttackPower() + "  DEF " + defense
                 + "  Gold " + gold + "  XP " + xp
                 + "  Carry " + String.format("%.1f", carriedWeight()) + "/" + carryCapacity() + "kg"
-                + (equippedWeapon == null ? "  (unarmed)" : "  wielding " + equippedWeapon.describe());
+                + (equippedWeapon == null ? "  (unarmed)" : "  wielding " + equippedWeapon.describe())
+                + (wornArmor == null ? "":" wearing "+wornArmor.getName());
     }
 }
