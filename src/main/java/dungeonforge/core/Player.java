@@ -134,7 +134,7 @@ public class Player extends Entity {
         // a real bug waiting to happen: the override above would never reach this line, and
         // `status` would keep reporting your unarmed damage forever. Call your own accessors.
         return name + "  HP " + hp + "/" + maxHp
-                + "  ATK " + getAttackPower() + "  DEF " + defense
+                + "  ATK " + getAttackPower() + "  DEF " + getDefense()
                 + "  Gold " + gold + "  XP " + xp
                 + "  Carry " + String.format("%.1f", carriedWeight()) + "/" + carryCapacity() + "kg"
                 + (equippedWeapon == null ? "  (unarmed)" : "  wielding " + equippedWeapon.describe())
